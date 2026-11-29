@@ -186,19 +186,24 @@ def main():
     index_html = INDEX.read_text(encoding='utf-8')
     courses = read_courses(index_html)
     pages = ['index.html'] + [href for items in courses.values() for href, _ in items]
-    changed = []
+    missing = [rel for rel in pages if not (ROOT / rel).exists()]
+    if missing:
+        sys.exit('index.html links to pages that do not exist (nothing was changed):\n  ' + '\n  '.join(missing))
+    # build every page first; write only if all of them succeed
+    updates = {}
     for rel in pages:
         path = ROOT / rel
-        if not path.exists():
-            sys.exit(f'index.html links to {rel}, which does not exist')
         old = path.read_text(encoding='utf-8')
         try:
             new = build_page(rel, old, courses)
         except ValueError as e:
-            sys.exit(f'{rel}: {e}')
+            sys.exit(f'{rel}: {e} (nothing was changed)')
         if new != old:
-            path.write_text(new, encoding='utf-8')
-            changed.append(rel)
+            updates[path] = new
+    changed = []
+    for path, new in updates.items():
+        path.write_text(new, encoding='utf-8')
+        changed.append(path.relative_to(ROOT).as_posix())
     print(f'{len(pages)} pages checked, {len(changed)} updated')
     for rel in changed:
         print('  updated', rel)
