@@ -434,6 +434,8 @@
   .resume ul{margin:6px 0 0; padding-left:1.2em;}
   .resume li{margin:3px 0;}
   .resume .muted{color:#6b6350;}
+  .resume-toggle{margin-top:0;}
+  .resume-toggle .resume{margin-top:20px;}
   .resume-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;}
   .btn{
     display:inline-flex; align-items:center; gap:8px;
@@ -588,6 +590,8 @@
   <section id="resume" class="sec">
     <div class="section-kicker">Resume</div>
     <h2 class="sec-title">Resume</h2>
+    <details class="bio resume-toggle">
+    <summary>Show my full resume</summary>
     <div class="resume">
       <div class="r-head">
         <h3>Maxwell King</h3>
@@ -648,6 +652,7 @@
         </ul>
       </div>
     </div>
+    </details>
     <div class="resume-actions">
       <a class="btn primary" href="assets/MaxwellKing_Resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</a>
       <a class="btn ghost" href="assets/MaxwellKing_Resume.pdf" target="_blank" rel="noopener">Open in new tab ↗</a>
@@ -806,7 +811,14 @@
       if (j === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
   }
+  var pinned = -1;
+  function pinHash() {
+    var i = links.map(function (a) { return a.getAttribute('href'); }).indexOf(location.hash);
+    if (i >= 0) pinned = i;
+  }
+  function unpin() { if (pinned >= 0) { pinned = -1; onScroll(); } }
   function update() {
+    if (pinned >= 0) { setCurrent(pinned); return; }
     var doc = document.documentElement;
     if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) { setCurrent(sections.length - 1); return; }
     var line = window.innerHeight * 0.35, idx = 0;
@@ -822,6 +834,9 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   document.addEventListener('toggle', onScroll, true);
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, unpin, { passive: true }); });
+  window.addEventListener('hashchange', function () { pinHash(); onScroll(); });
+  pinHash();
   update();
 
   function setOpen(open) {
@@ -829,7 +844,13 @@
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
   btn.addEventListener('click', function () { setOpen(!rail.classList.contains('open')); });
-  rail.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  rail.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    var i = links.indexOf(a);
+    if (i >= 0) { pinned = i; setCurrent(i); }
+    setOpen(false);
+  });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
 })();
 </script>
