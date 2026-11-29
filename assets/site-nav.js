@@ -51,6 +51,14 @@
     document.documentElement.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     main.inert = open;
+    if (open) {
+      // bring the highlighted item into view inside the menu (long lists like Ethical Hacking)
+      var cur = rail.querySelector('a[aria-current="page"]') || rail.querySelector('li a[aria-current]');
+      if (cur) {
+        var r = cur.getBoundingClientRect(), rr = rail.getBoundingClientRect();
+        if (r.top < rr.top || r.bottom > rr.bottom) rail.scrollTop += r.top - rr.top - (rr.height - r.height) / 2;
+      }
+    }
   }
   function menuFocusables() {
     return [btn].concat(Array.prototype.filter.call(rail.querySelectorAll('a[href], summary'), function (el) { return el.offsetParent !== null; }));

@@ -50,17 +50,26 @@ def icon(key):
 
 
 def read_courses(index_html):
-    """{section id: [(href relative to site root, short title html), ...]} from the homepage folders."""
-    courses = {}
+    """From the homepage folders: ({section id: [(href from site root, short title html), ...]},
+    {section id: full course name from the folder heading})."""
+    courses, full_names = {}, {}
     for cid, _ in COURSES:
         m = re.search(rf'<section id="{re.escape(cid)}" class="course">(.*?)</section>', index_html, re.S)
         if not m:
-            sys.exit(f'index.html: no <section id="{cid}" class="course"> folder found')
-        items = re.findall(r'<li><a href="([^"#]+)"><span class="idx">[^<]*</span>\s*(.*?)</a></li>', m.group(1), re.S)
-        if not items:
-            sys.exit(f'index.html: folder "{cid}" lists no assignments')
+            sys.exit(f'index.html: no <section id="{cid}" class="course"> folder found (nothing was changed)')
+        folder = m.group(1)
+        heading = re.search(r'<h2>(.*?)</h2>', folder, re.S)
+        exhibits = re.search(r'<ul class="exhibits">(.*?)</ul>', folder, re.S)
+        if not heading or not exhibits:
+            sys.exit(f'index.html: folder "{cid}" needs an <h2> and a <ul class="exhibits"> (nothing was changed)')
+        items = re.findall(r'<li><a href="([^"#]+)"><span class="idx">[^<]*</span>\s*(.*?)</a></li>', exhibits.group(1), re.S)
+        entries = len(re.findall(r'<li[\s>]', exhibits.group(1)))
+        if not items or len(items) != entries:
+            sys.exit(f'index.html: folder "{cid}" has {entries} entries but only {len(items)} match the expected\n'
+                     '  <li><a href="folder/page.html"><span class="idx">NN</span> Title</a></li>  (nothing was changed)')
         courses[cid] = [(href, ' '.join(title.split())) for href, title in items]
-    return courses
+        full_names[cid] = ' '.join(heading.group(1).split())
+    return courses, full_names
 
 
 def page_context(rel, courses):
@@ -70,7 +79,7 @@ def page_context(rel, courses):
     for cid, items in courses.items():
         for href, _ in items:
             if href == rel:
-                return '../', cid, href
+                return '../' * rel.count('/'), cid, href
     return None
 
 
@@ -104,10 +113,11 @@ def nav_html(rel, courses):
     for cid, label in COURSES:
         is_cur = cid == cur_course
         open_attr = ' open' if is_cur else ''
-        cur_attr = ' aria-current="true"' if is_cur else ''
+        cur_attr = ' aria-current="location"' if is_cur else ''
         lines.append('    <li class="course-group">')
+        lines.append(f'      <a href="{home}#{cid}"{cur_attr}>{icon(cid)}{label}</a>')
         lines.append(f'      <details{open_attr}>')
-        lines.append(f'        <summary><a href="{home}#{cid}"{cur_attr}>{icon(cid)}{label}</a><span class="chev" aria-hidden="true"></span></summary>')
+        lines.append(f'        <summary aria-label="Show {label} assignments"></summary>')
         lines.append('        <ul class="sub">')
         for href, title in courses[cid]:
             here = ' aria-current="page"' if href == cur_page else ''
@@ -132,11 +142,10 @@ def head_html(prefix):
             '<script>document.documentElement.classList.add("js");</script>')
 
 
-def crumbs_html(cid):
-    label = dict(COURSES)[cid]
+def crumbs_html(prefix, cid, full_name):
     return ('<nav class="crumbs" aria-label="Breadcrumb">'
-            '<a href="../index.html">Portfolio</a><span class="sep" aria-hidden="true">/</span>'
-            f'<a href="../index.html#{cid}">{label}</a></nav>')
+            f'<a href="{prefix}index.html">Portfolio</a><span class="sep" aria-hidden="true">/</span>'
+            f'<a href="{prefix}index.html#{cid}">{full_name}</a></nav>')
 
 
 def region(name, body):
@@ -162,15 +171,15 @@ def insert_once(text, anchor, new, before=True):
     return text.replace(anchor, (new + '\n' + anchor) if before else (anchor + new + '\n'))
 
 
-def build_page(rel, text, courses):
+def build_page(rel, text, courses, full_names):
     prefix, cid, _ = page_context(rel, courses)
     is_index = rel == 'index.html'
     if not is_index and '<!-- site-nav:start -->' not in text:
         # one-time conversion of an assignment page
-        back = re.compile(r'\n[ \t]*<a class="back" href="\.\./index\.html">&larr; Portfolio</a>\n[ \t]*<div class="byline">[^<]*</div>\n')
+        back = re.compile(r'\n[ \t]*<a class="back" href="' + re.escape(prefix) + r'index\.html">&larr; Portfolio</a>\n[ \t]*<div class="byline">[^<]*</div>\n')
         if len(back.findall(text)) != 1:
             raise ValueError('expected one "← Portfolio" link followed by the course label')
-        text = back.sub(lambda _: '\n' + region('site-nav:crumbs', crumbs_html(cid)) + '\n', text)
+        text = back.sub(lambda _: '\n' + region('site-nav:crumbs', crumbs_html(prefix, cid, full_names[cid])) + '\n', text)
         text = insert_once(text, '<body>\n', region('site-nav', '') + '\n<main class="content">', before=False)
         text = insert_once(text, '</body>', '</main>\n</div>\n' + region('site-nav:script', ''))
     text = set_region(text, 'site-nav-head', head_html(prefix), lambda t, r: insert_once(t, '</head>', r))
@@ -178,31 +187,42 @@ def build_page(rel, text, courses):
     text = set_region(text, 'site-nav:script', f'<script src="{prefix}assets/site-nav.js"></script>',
                       lambda t, r: insert_once(t, '</body>', r))
     if not is_index:
-        text = set_region(text, 'site-nav:crumbs', crumbs_html(cid), missing('site-nav:crumbs'))
+        text = set_region(text, 'site-nav:crumbs', crumbs_html(prefix, cid, full_names[cid]), missing('site-nav:crumbs'))
     return text
 
 
+def read(path):
+    # newline='' keeps each file's line endings exactly as they are (no CRLF rewrite on Windows)
+    with open(path, encoding='utf-8', newline='') as f:
+        return f.read()
+
+
+def write(path, text):
+    with open(path, 'w', encoding='utf-8', newline='') as f:
+        f.write(text)
+
+
 def main():
-    index_html = INDEX.read_text(encoding='utf-8')
-    courses = read_courses(index_html)
+    index_html = read(INDEX)
+    courses, full_names = read_courses(index_html)
     pages = ['index.html'] + [href for items in courses.values() for href, _ in items]
-    missing = [rel for rel in pages if not (ROOT / rel).exists()]
-    if missing:
-        sys.exit('index.html links to pages that do not exist (nothing was changed):\n  ' + '\n  '.join(missing))
+    absent = [rel for rel in pages if not (ROOT / rel).exists()]
+    if absent:
+        sys.exit('index.html links to pages that do not exist (nothing was changed):\n  ' + '\n  '.join(absent))
     # build every page first; write only if all of them succeed
     updates = {}
     for rel in pages:
         path = ROOT / rel
-        old = path.read_text(encoding='utf-8')
+        old = read(path)
         try:
-            new = build_page(rel, old, courses)
+            new = build_page(rel, old, courses, full_names)
         except ValueError as e:
             sys.exit(f'{rel}: {e} (nothing was changed)')
         if new != old:
             updates[path] = new
     changed = []
     for path, new in updates.items():
-        path.write_text(new, encoding='utf-8')
+        write(path, new)
         changed.append(path.relative_to(ROOT).as_posix())
     print(f'{len(pages)} pages checked, {len(changed)} updated')
     for rel in changed:

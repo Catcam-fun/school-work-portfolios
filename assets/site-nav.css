@@ -61,31 +61,40 @@
   background:var(--amber-bright);
 }
 
-/* course groups: name links to the homepage section, arrow opens the assignment list */
+.rail li a[aria-current="location"]{
+  background:rgba(214,164,69,0.09);
+  color:var(--amber-bright);
+}
+.rail li a[aria-current="location"]::before{
+  content:""; position:absolute; left:-14px; top:6px; bottom:6px;
+  width:3px; border-radius:0 3px 3px 0;
+  background:var(--amber-bright);
+}
+
+/* course groups: the name links to the homepage section; the arrow (its own control,
+   sitting at the right of the name row) opens the assignment list */
+.course-group{position:relative;}
+.course-group > a{padding-right:40px;}
 .course-group summary{
-  display:flex; align-items:center;
+  position:absolute; top:2px; right:2px;
+  width:30px; height:30px;
+  display:flex; align-items:center; justify-content:center;
   list-style:none;
   cursor:pointer;
   border-radius:6px;
-}
-.course-group summary::-webkit-details-marker{display:none;}
-.course-group summary a{flex:1; min-width:0;}
-.course-group .chev{
-  flex-shrink:0;
-  width:30px; height:30px;
-  display:flex; align-items:center; justify-content:center;
-  border-radius:6px;
   color:#7c8288;
 }
-.course-group .chev::before{
+.course-group summary::-webkit-details-marker{display:none;}
+.course-group summary::before{
   content:"";
   width:6px; height:6px;
   border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor;
   transform:rotate(-45deg);
   transition:transform .15s ease;
 }
-.course-group details[open] > summary .chev::before{transform:rotate(45deg);}
-.course-group summary:hover .chev{color:var(--paper); background:rgba(236,228,208,0.05);}
+.course-group details[open] > summary::before{transform:rotate(45deg);}
+.course-group summary:hover{color:var(--paper); background:rgba(236,228,208,0.05);}
+.course-group summary:focus-visible{outline:2px solid var(--teal-bright); outline-offset:1px;}
 .rail ul.sub{
   margin:2px 0 8px 18px;
   padding-left:10px;
@@ -153,5 +162,11 @@
 }
 
 @media (prefers-reduced-motion: reduce){
-  .rail li a, .course-group .chev::before{transition:none;}
+  .rail li a, .course-group summary::before{transition:none;}
+}
+
+/* printing an assignment: just the page, no menu */
+@media print{
+  .topbar, .rail{display:none !important;}
+  .shell{display:block;}
 }
