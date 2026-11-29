@@ -376,14 +376,6 @@
     width:3px; border-radius:0 3px 3px 0;
     background:var(--amber-bright);
   }
-  .rail-foot{margin-top:auto; padding:22px 10px 0;}
-  .rail-foot a{
-    display:flex; align-items:center; gap:8px;
-    font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase;
-    color:var(--teal-bright); text-decoration:none;
-  }
-  .rail-foot a:hover{text-decoration:underline;}
-  .rail-foot svg{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
 
   .topbar{display:none;}
   .content section[id]{scroll-margin-top:20px;}
@@ -486,7 +478,9 @@
     .rail{position:static; height:auto; border-right:none; border-bottom:1px solid var(--line);}
     .rail .brand{display:none;}
     html.js .rail{display:none;}
+    html.menu-open, html.menu-open body{overflow:hidden;}
     html.js .rail.open{
+      overscroll-behavior:contain;
       display:flex;
       position:fixed; top:58px; left:0; right:0; bottom:0; z-index:19;
       border-bottom:none;
@@ -540,16 +534,12 @@
     <li><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a></li>
   </ul>
 
-  <div class="rail-foot">
-    <a href="assets/MaxwellKing_Resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Resume PDF</a>
-  </div>
 </nav>
 
 <main class="content">
 <div class="wrap">
   <section id="about">
   <header class="top">
-    <div class="byline">Portfolio</div>
     <h1 class="hero">My portfolio.</h1>
     <p class="sub">This is work from my classes while earning my Information Science degree at USF. Click into any folder to look through the labs, papers, and working documents.</p>
   </header>
@@ -588,7 +578,6 @@
   </section>
 
   <section id="resume" class="sec">
-    <div class="section-kicker">Resume</div>
     <h2 class="sec-title">Resume</h2>
     <details class="bio resume-toggle">
     <summary>Show my full resume</summary>
@@ -608,6 +597,7 @@
         <div class="r-row"><strong>Associate of Arts, Cybersecurity</strong><span class="r-date">August 2024</span></div>
         <div class="r-sub">Hillsborough Community College, Tampa, FL &nbsp;|&nbsp; GPA: 3.88</div>
       </div>
+      <p>Coursework portfolios: <a href="https://catcam-fun.github.io/school-work-portfolios/">catcam-fun.github.io/school-work-portfolios</a></p>
 
       <h4>Certifications</h4>
       <p>CompTIA Network+ <span class="muted">(2231a961735c4d15a03b0a8f07d57cad)</span></p>
@@ -686,7 +676,6 @@
   </section>
 
   <div class="group-head">
-    <div class="section-kicker">Coursework</div>
     <h2>Coursework</h2>
     <p>Work from my classes at USF. Click into any folder to look through the labs, papers, and working documents.</p>
   </div>
@@ -780,7 +769,6 @@
   </section>
 
   <section id="contact" class="sec contact">
-    <div class="section-kicker">Get in touch</div>
     <h2 class="sec-title">Contact</h2>
     <p>Email is the best way to reach me. I'm graduating in December 2026 and looking for roles where security overlaps with AI.</p>
     <div class="contact-links">
@@ -839,9 +827,15 @@
   pinHash();
   update();
 
+  var main = document.querySelector('main.content');
   function setOpen(open) {
     rail.classList.toggle('open', open);
+    document.documentElement.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    main.inert = open;
+  }
+  function menuFocusables() {
+    return [btn].concat(Array.prototype.filter.call(rail.querySelectorAll('a[href]'), function (a) { return a.offsetParent !== null; }));
   }
   btn.addEventListener('click', function () { setOpen(!rail.classList.contains('open')); });
   rail.addEventListener('click', function (e) {
@@ -851,7 +845,15 @@
     if (i >= 0) { pinned = i; setCurrent(i); }
     setOpen(false);
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (!rail.classList.contains('open')) return;
+    if (e.key === 'Escape') { setOpen(false); btn.focus(); return; }
+    if (e.key !== 'Tab') return;
+    var f = menuFocusables(), first = f[0], last = f[f.length - 1];
+    var i = f.indexOf(document.activeElement);
+    if (e.shiftKey && (i <= 0)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (i === -1 || i === f.length - 1)) { e.preventDefault(); first.focus(); }
+  });
 })();
 </script>
 </body>
