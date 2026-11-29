@@ -8,12 +8,111 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,680&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="../site.css" rel="stylesheet" type="text/css" />
+<!-- site-nav-head:start -->
+<link href="../assets/site-nav.css" rel="stylesheet" type="text/css" />
+<script>document.documentElement.classList.add("js");</script>
+<!-- site-nav-head:end -->
 </head>
 <body>
+<!-- site-nav:start -->
+<header class="topbar">
+  <a class="brand" href="../index.html#about"><span class="mark">MK</span><span><b>Maxwell King</b><small>Portfolio</small></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="rail">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu
+  </button>
+</header>
+
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Site menu">
+  <a class="brand" href="../index.html#about"><span class="mark">MK</span><span><b>Maxwell King</b><small>USF · InfoSec</small></span></a>
+
+  <div class="rail-label">Portfolio</div>
+  <ul>
+    <li><a href="../index.html#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>About</a></li>
+    <li><a href="../index.html#resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>Resume</a></li>
+    <li><a href="../index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>Projects</a></li>
+  </ul>
+
+  <div class="rail-label">Coursework</div>
+  <ul>
+    <li class="course-group">
+      <details>
+        <summary><a href="../index.html#capstone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Senior Capstone</a><span class="chev" aria-hidden="true"></span></summary>
+        <ul class="sub">
+          <li><a href="../senior-capstone/case-study-plan.html">Case Study Plan — Software Database for an Educational Institution</a></li>
+          <li><a href="../senior-capstone/ibm-event-report.html">Event Report — IBM: Detect Faster, Respond Smarter</a></li>
+          <li><a href="../senior-capstone/ai-ethics-case.html">AI Ethics Case Study — Responsibility, Bias, and Reliance</a></li>
+          <li><a href="../senior-capstone/php2shell-hr-9333.html">PHP2Shell and H.R. 9333 — AI-Found Flaws and Federal Policy</a></li>
+          <li><a href="../senior-capstone/reflective-essay.html">Reflective Essay</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="course-group">
+      <details>
+        <summary><a href="../index.html#os-security"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>OS Security</a><span class="chev" aria-hidden="true"></span></summary>
+        <ul class="sub">
+          <li><a href="../architecting-os-security/vm-class-work_living-vm-document.html">VM Class Work — Living VM Document</a></li>
+          <li><a href="../architecting-os-security/group-projects_paper-1-internet-of-things-security-operating-systems-and-system-design.html">Paper 1 — IoT Security, OS &amp; System Design</a></li>
+          <li><a href="../architecting-os-security/group-projects_paper-2-cybersecurity-standards-in-operating-systems-summary-and-analysis.html">Paper 2 — Cybersecurity Standards in OS</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="course-group">
+      <details>
+        <summary><a href="../index.html#forensics"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Digital Forensics</a><span class="chev" aria-hidden="true"></span></summary>
+        <ul class="sub">
+          <li><a href="../digital-forensics/labs_lab-1-applying-the-daubert-standard-to-forensic-evidence.html">Lab 1 — Applying the Daubert Standard</a></li>
+          <li><a href="../digital-forensics/labs_lab-2-detecting-the-use-of-steganography-in-forensic-evidence.html">Lab 2 — Detecting Steganography</a></li>
+          <li><a href="../digital-forensics/labs_lab-3-recovering-deleted-and-damaged-files.html">Lab 3 — Recovering Deleted &amp; Damaged Files</a></li>
+          <li><a href="../digital-forensics/labs_lab-5-conducting-forensic-investigations-on-windows-systems.html">Lab 5 — Investigations on Windows Systems</a></li>
+          <li><a href="../digital-forensics/labs_lab-7-conducting-forensic-investigations-on-email-and-chat-logs.html">Lab 7 — Investigations on Email &amp; Chat Logs</a></li>
+          <li><a href="../digital-forensics/labs_lab-8-conducting-forensic-investigations-of-mobile-devices.html">Lab 8 — Investigations of Mobile Devices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="course-group">
+      <details>
+        <summary><a href="../index.html#database"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Database Concepts</a><span class="chev" aria-hidden="true"></span></summary>
+        <ul class="sub">
+          <li><a href="../database-concepts/wmcrm.html">Weeks 1–7 — Wallingford Motors CRM (Weekly Build)</a></li>
+          <li><a href="../database-concepts/erd-exercises.html">Week 5 — Entity Relationship Diagrams</a></li>
+          <li><a href="../database-concepts/student-queries.html">Week 8 — Student Records Queries</a></li>
+          <li><a href="../database-concepts/doctors-office.html">Week 9 — Doctor's Office Final Project (ERD, Schema, Queries)</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="course-group">
+      <details open>
+        <summary><a href="../index.html#ethical-hacking" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12 19h7"/></svg>Ethical Hacking</a><span class="chev" aria-hidden="true"></span></summary>
+        <ul class="sub">
+          <li><a href="../ethical-hacking/lab01.html">Lab 1 — Test Lab Setup</a></li>
+          <li><a href="../ethical-hacking/lab02.html">Lab 2 — Footprinting</a></li>
+          <li><a href="../ethical-hacking/lab05.html" aria-current="page">Lab 5 — Password Cracking</a></li>
+          <li><a href="../ethical-hacking/lab06.html">Lab 6 — Hacking Linux</a></li>
+          <li><a href="../ethical-hacking/lab07.html">Lab 7 — Web Server Log</a></li>
+          <li><a href="../ethical-hacking/lab08.html">Lab 8 — Database Hacking</a></li>
+          <li><a href="../ethical-hacking/lab09.html">Lab 9 — Ethical Hacking Protocols</a></li>
+          <li><a href="../ethical-hacking/lab10.html">Lab 10 — Malware Analysis</a></li>
+          <li><a href="../ethical-hacking/lab11.html">Lab 11 — Incident Response</a></li>
+          <li><a href="../ethical-hacking/lab12.html">Lab 12 — Social Engineering</a></li>
+          <li><a href="../ethical-hacking/lab13.html">Lab 13 — IoT Devices</a></li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+
+  <div class="rail-label">Get in touch</div>
+  <ul>
+    <li><a href="../index.html#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a></li>
+  </ul>
+</nav>
+<!-- site-nav:end -->
+<main class="content">
 <div class="wrap">
   <header class="top">
-    <a class="back" href="../index.html">&larr; Portfolio</a>
-    <div class="byline">Ethical Hacking</div>
+<!-- site-nav:crumbs:start -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Portfolio</a><span class="sep" aria-hidden="true">/</span><a href="../index.html#ethical-hacking">Ethical Hacking</a></nav>
+<!-- site-nav:crumbs:end -->
     <h1 class="title">Lab 5 - Password Cracking</h1>
     <div class="meta">
       <span><strong>Student</strong> Maxwell King</span>
@@ -59,5 +158,10 @@
 <div class="src">Original file: <a href="Lab-05-Password-Cracking.docx">Lab-05-Password-Cracking.docx</a> (Word .docx)</div>
   </div>
 </div>
+</main>
+</div>
+<!-- site-nav:script:start -->
+<script src="../assets/site-nav.js"></script>
+<!-- site-nav:script:end -->
 </body>
 </html>

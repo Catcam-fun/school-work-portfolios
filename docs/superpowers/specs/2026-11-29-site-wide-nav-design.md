@@ -14,7 +14,7 @@ feels like one place, and let visitors move lab to lab without going back to the
   highlighting works as today.
 - Assignment titles in the menu are the short titles from the homepage folders.
 - The "← Portfolio" link and the course label above the title are replaced by one clickable trail:
-  `Portfolio / Ethical Hacking / Lab 5 — Password Cracking` (the course label would otherwise repeat the trail).
+  `Portfolio / Ethical Hacking`, directly above the page title (ending at the course so the trail does not repeat the title, and the course label would otherwise repeat the trail).
 
 ## Non-goals / anti-goals
 - No change to assignment content.

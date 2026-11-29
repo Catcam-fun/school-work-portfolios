@@ -202,3 +202,10 @@ h1.title{
   border:0;
 }
 .card .video-embed + .fallback-link{ margin-bottom:0; }
+
+/* phones: keep long links, tables and cards inside the screen */
+.card{ overflow-wrap:anywhere; }
+@media (max-width:640px){
+  .card{ padding:26px 18px; }
+  .card table{ display:block; overflow-x:auto; }
+}

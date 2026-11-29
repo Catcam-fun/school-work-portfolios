@@ -319,67 +319,6 @@
   footer a{color:var(--teal-bright); text-decoration:none;}
   footer a:hover{text-decoration:underline;}
 
-  /* ---------- shell + left rail ---------- */
-  .shell{
-    display:grid;
-    grid-template-columns:248px minmax(0,1fr);
-    position:relative; z-index:2;
-  }
-  .rail{
-    position:sticky; top:0;
-    height:100vh;
-    overflow-y:auto;
-    background:#0f1316;
-    border-right:1px solid var(--line);
-    padding:26px 14px 24px;
-    display:flex; flex-direction:column;
-  }
-  .brand{
-    display:flex; align-items:center; gap:12px;
-    padding:0 8px 22px;
-    text-decoration:none; color:var(--paper);
-  }
-  .brand .mark{
-    width:38px; height:38px; flex-shrink:0;
-    border-radius:50%;
-    border:2px solid var(--amber);
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Fraunces',serif; font-size:1rem; color:var(--amber-bright);
-  }
-  .brand b{display:block; font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:13px; letter-spacing:0.12em; text-transform:uppercase;}
-  .brand small{display:block; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:#7c8288; margin-top:3px;}
-  .rail-label{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase;
-    color:#7c8288;
-    padding:18px 10px 8px;
-  }
-  .rail ul{list-style:none; margin:0; padding:0;}
-  .rail li a{
-    position:relative;
-    display:flex; align-items:center; gap:11px;
-    padding:8px 10px;
-    border-radius:6px;
-    color:#b9b3a3;
-    text-decoration:none;
-    font-size:0.9rem;
-    transition:background .15s ease, color .15s ease;
-  }
-  .rail li a svg{width:16px; height:16px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; opacity:0.85;}
-  .rail li a:hover{background:rgba(236,228,208,0.05); color:var(--paper);}
-  .rail li a[aria-current="true"]{
-    background:rgba(214,164,69,0.09);
-    color:var(--amber-bright);
-  }
-  .rail li a[aria-current="true"]::before{
-    content:""; position:absolute; left:-14px; top:6px; bottom:6px;
-    width:3px; border-radius:0 3px 3px 0;
-    background:var(--amber-bright);
-  }
-
-  .topbar{display:none;}
-  .content section[id]{scroll-margin-top:20px;}
-
   /* ---------- section heads ---------- */
   .sec{padding:52px 0 40px; border-top:1px solid var(--line);}
   #about .about{border-bottom:none;}
@@ -454,47 +393,15 @@
   .contact p{color:#c9c1ab; max-width:56ch; line-height:1.6; margin:0 0 22px;}
   .contact-links{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:56px;}
 
-  /* ---------- phone / narrow ---------- */
-  @media (max-width:900px){
-    .shell{display:block;}
-    .topbar{
-      display:flex; align-items:center; justify-content:space-between;
-      position:sticky; top:0; z-index:20;
-      height:58px; padding:0 16px;
-      background:#0f1316; border-bottom:1px solid var(--line);
-    }
-    .topbar .brand{padding:0;}
-    .topbar .brand .mark{width:32px; height:32px; font-size:0.9rem;}
-    .menu-btn{
-      display:none;
-      align-items:center; gap:8px;
-      background:none; border:1px solid var(--line); border-radius:6px;
-      color:var(--paper); padding:7px 12px;
-      font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase;
-      cursor:pointer;
-    }
-    .menu-btn svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round;}
-    html.js .menu-btn{display:inline-flex;}
-    .rail{position:static; height:auto; border-right:none; border-bottom:1px solid var(--line);}
-    .rail .brand{display:none;}
-    html.js .rail{display:none;}
-    html.menu-open, html.menu-open body{overflow:hidden;}
-    html.js .rail.open{
-      overscroll-behavior:contain;
-      display:flex;
-      position:fixed; top:58px; left:0; right:0; bottom:0; z-index:19;
-      border-bottom:none;
-    }
-    .content section[id]{scroll-margin-top:72px;}
-    .wrap{padding:0 16px;}
-  }
-
   @media (prefers-reduced-motion: reduce){
     .folder, .open-btn, ul.exhibits a, .rail li a, .btn{transition:none;}
     html{scroll-behavior:auto;}
   }
 </style>
+<!-- site-nav-head:start -->
+<link href="assets/site-nav.css" rel="stylesheet" type="text/css" />
 <script>document.documentElement.classList.add("js");</script>
+<!-- site-nav-head:end -->
 </head>
 <body>
 <svg class="noise" width="100%" height="100%">
@@ -502,6 +409,7 @@
   <rect width="100%" height="100%" filter="url(#n)"/>
 </svg>
 
+<!-- site-nav:start -->
 <header class="topbar">
   <a class="brand" href="#about"><span class="mark">MK</span><span><b>Maxwell King</b><small>Portfolio</small></span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="rail">
@@ -510,7 +418,7 @@
 </header>
 
 <div class="shell">
-<nav class="rail" id="rail" aria-label="Page sections">
+<nav class="rail" id="rail" aria-label="Site menu">
   <a class="brand" href="#about"><span class="mark">MK</span><span><b>Maxwell King</b><small>USF · InfoSec</small></span></a>
 
   <div class="rail-label">Portfolio</div>
@@ -522,19 +430,78 @@
 
   <div class="rail-label">Coursework</div>
   <ul>
-    <li><a href="#capstone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Senior Capstone</a></li>
-    <li><a href="#os-security"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>OS Security</a></li>
-    <li><a href="#forensics"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Digital Forensics</a></li>
-    <li><a href="#database"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Database Concepts</a></li>
-    <li><a href="#ethical-hacking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12 19h7"/></svg>Ethical Hacking</a></li>
+    <li class="course-group">
+      <details>
+        <summary><a href="#capstone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Senior Capstone</a><span class="chev" aria-hidden="true"></span></summary>
+        <ul class="sub">
+          <li><a href="senior-capstone/case-study-plan.html">Case Study Plan — Software Database for an Educational Institution</a></li>
+          <li><a href="senior-capstone/ibm-event-report.html">Event Report — IBM: Detect Faster, Respond Smarter</a></li>
+          <li><a href="senior-capstone/ai-ethics-case.html">AI Ethics Case Study — Responsibility, Bias, and Reliance</a></li>
+          <li><a href="senior-capstone/php2shell-hr-9333.html">PHP2Shell and H.R. 9333 — AI-Found Flaws and Federal Policy</a></li>
+          <li><a href="senior-capstone/reflective-essay.html">Reflective Essay</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="course-group">
+      <details>
+        <summary><a href="#os-security"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>OS Security</a><span class="chev" aria-hidden="true"></span></summary>
+        <ul class="sub">
+          <li><a href="architecting-os-security/vm-class-work_living-vm-document.html">VM Class Work — Living VM Document</a></li>
+          <li><a href="architecting-os-security/group-projects_paper-1-internet-of-things-security-operating-systems-and-system-design.html">Paper 1 — IoT Security, OS &amp; System Design</a></li>
+          <li><a href="architecting-os-security/group-projects_paper-2-cybersecurity-standards-in-operating-systems-summary-and-analysis.html">Paper 2 — Cybersecurity Standards in OS</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="course-group">
+      <details>
+        <summary><a href="#forensics"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Digital Forensics</a><span class="chev" aria-hidden="true"></span></summary>
+        <ul class="sub">
+          <li><a href="digital-forensics/labs_lab-1-applying-the-daubert-standard-to-forensic-evidence.html">Lab 1 — Applying the Daubert Standard</a></li>
+          <li><a href="digital-forensics/labs_lab-2-detecting-the-use-of-steganography-in-forensic-evidence.html">Lab 2 — Detecting Steganography</a></li>
+          <li><a href="digital-forensics/labs_lab-3-recovering-deleted-and-damaged-files.html">Lab 3 — Recovering Deleted &amp; Damaged Files</a></li>
+          <li><a href="digital-forensics/labs_lab-5-conducting-forensic-investigations-on-windows-systems.html">Lab 5 — Investigations on Windows Systems</a></li>
+          <li><a href="digital-forensics/labs_lab-7-conducting-forensic-investigations-on-email-and-chat-logs.html">Lab 7 — Investigations on Email &amp; Chat Logs</a></li>
+          <li><a href="digital-forensics/labs_lab-8-conducting-forensic-investigations-of-mobile-devices.html">Lab 8 — Investigations of Mobile Devices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="course-group">
+      <details>
+        <summary><a href="#database"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Database Concepts</a><span class="chev" aria-hidden="true"></span></summary>
+        <ul class="sub">
+          <li><a href="database-concepts/wmcrm.html">Weeks 1–7 — Wallingford Motors CRM (Weekly Build)</a></li>
+          <li><a href="database-concepts/erd-exercises.html">Week 5 — Entity Relationship Diagrams</a></li>
+          <li><a href="database-concepts/student-queries.html">Week 8 — Student Records Queries</a></li>
+          <li><a href="database-concepts/doctors-office.html">Week 9 — Doctor's Office Final Project (ERD, Schema, Queries)</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="course-group">
+      <details>
+        <summary><a href="#ethical-hacking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12 19h7"/></svg>Ethical Hacking</a><span class="chev" aria-hidden="true"></span></summary>
+        <ul class="sub">
+          <li><a href="ethical-hacking/lab01.html">Lab 1 — Test Lab Setup</a></li>
+          <li><a href="ethical-hacking/lab02.html">Lab 2 — Footprinting</a></li>
+          <li><a href="ethical-hacking/lab05.html">Lab 5 — Password Cracking</a></li>
+          <li><a href="ethical-hacking/lab06.html">Lab 6 — Hacking Linux</a></li>
+          <li><a href="ethical-hacking/lab07.html">Lab 7 — Web Server Log</a></li>
+          <li><a href="ethical-hacking/lab08.html">Lab 8 — Database Hacking</a></li>
+          <li><a href="ethical-hacking/lab09.html">Lab 9 — Ethical Hacking Protocols</a></li>
+          <li><a href="ethical-hacking/lab10.html">Lab 10 — Malware Analysis</a></li>
+          <li><a href="ethical-hacking/lab11.html">Lab 11 — Incident Response</a></li>
+          <li><a href="ethical-hacking/lab12.html">Lab 12 — Social Engineering</a></li>
+          <li><a href="ethical-hacking/lab13.html">Lab 13 — IoT Devices</a></li>
+        </ul>
+      </details>
+    </li>
   </ul>
 
   <div class="rail-label">Get in touch</div>
   <ul>
     <li><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a></li>
   </ul>
-
 </nav>
+<!-- site-nav:end -->
 
 <main class="content">
 <div class="wrap">
@@ -787,74 +754,8 @@
 </main>
 </div>
 
-<script>
-(function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll('nav.rail li a[href^="#"]'));
-  var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-  var rail = document.getElementById('rail');
-  var btn = document.querySelector('.menu-btn');
-
-  function setCurrent(i) {
-    links.forEach(function (a, j) {
-      if (j === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-    });
-  }
-  var pinned = -1;
-  function pinHash() {
-    var i = links.map(function (a) { return a.getAttribute('href'); }).indexOf(location.hash);
-    if (i >= 0) pinned = i;
-  }
-  function unpin() { if (pinned >= 0) { pinned = -1; onScroll(); } }
-  function update() {
-    if (pinned >= 0) { setCurrent(pinned); return; }
-    var doc = document.documentElement;
-    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) { setCurrent(sections.length - 1); return; }
-    var line = window.innerHeight * 0.35, idx = 0;
-    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) idx = i; });
-    setCurrent(idx);
-  }
-  var queued = false;
-  function onScroll() {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(function () { queued = false; update(); });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  document.addEventListener('toggle', onScroll, true);
-  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, unpin, { passive: true }); });
-  window.addEventListener('hashchange', function () { pinHash(); onScroll(); });
-  pinHash();
-  update();
-
-  var main = document.querySelector('main.content');
-  function setOpen(open) {
-    rail.classList.toggle('open', open);
-    document.documentElement.classList.toggle('menu-open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    main.inert = open;
-  }
-  function menuFocusables() {
-    return [btn].concat(Array.prototype.filter.call(rail.querySelectorAll('a[href]'), function (a) { return a.offsetParent !== null; }));
-  }
-  btn.addEventListener('click', function () { setOpen(!rail.classList.contains('open')); });
-  rail.addEventListener('click', function (e) {
-    var a = e.target.closest('a');
-    if (!a) return;
-    var i = links.indexOf(a);
-    if (i >= 0) { pinned = i; setCurrent(i); }
-    setOpen(false);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (!rail.classList.contains('open')) return;
-    if (e.key === 'Escape') { setOpen(false); btn.focus(); return; }
-    if (e.key !== 'Tab') return;
-    var f = menuFocusables(), first = f[0], last = f[f.length - 1];
-    var i = f.indexOf(document.activeElement);
-    if (e.shiftKey && (i <= 0)) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && (i === -1 || i === f.length - 1)) { e.preventDefault(); first.focus(); }
-  });
-})();
-</script>
+<!-- site-nav:script:start -->
+<script src="assets/site-nav.js"></script>
+<!-- site-nav:script:end -->
 </body>
 </html>

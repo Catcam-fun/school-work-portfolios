@@ -1,0 +1,157 @@
+/* Shared side menu, phone top bar and page trail.
+   Used by index.html and every assignment page. The menu markup itself is written
+   into each page by tools/build_nav.py — edit the folders in index.html, then run it. */
+
+.shell{
+  display:grid;
+  grid-template-columns:248px minmax(0,1fr);
+  position:relative; z-index:2;
+}
+.rail{
+  position:sticky; top:0;
+  height:100vh;
+  overflow-y:auto;
+  background:#0f1316;
+  border-right:1px solid var(--line);
+  padding:26px 14px 24px;
+  display:flex; flex-direction:column;
+}
+.brand{
+  display:flex; align-items:center; gap:12px;
+  padding:0 8px 22px;
+  text-decoration:none; color:var(--paper);
+}
+.brand .mark{
+  width:38px; height:38px; flex-shrink:0;
+  border-radius:50%;
+  border:2px solid var(--amber);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Fraunces',serif; font-size:1rem; color:var(--amber-bright);
+}
+.brand b{display:block; font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:13px; letter-spacing:0.12em; text-transform:uppercase;}
+.brand small{display:block; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:#7c8288; margin-top:3px;}
+.rail-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase;
+  color:#7c8288;
+  padding:18px 10px 8px;
+}
+.rail ul{list-style:none; margin:0; padding:0;}
+.rail li a{
+  position:relative;
+  display:flex; align-items:center; gap:11px;
+  padding:8px 10px;
+  border-radius:6px;
+  color:#b9b3a3;
+  text-decoration:none;
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:0.9rem;
+  line-height:1.3;
+  transition:background .15s ease, color .15s ease;
+}
+.rail li a svg{width:16px; height:16px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; opacity:0.85;}
+.rail li a:hover{background:rgba(236,228,208,0.05); color:var(--paper);}
+.rail li a[aria-current="true"]{
+  background:rgba(214,164,69,0.09);
+  color:var(--amber-bright);
+}
+.rail li a[aria-current="true"]::before{
+  content:""; position:absolute; left:-14px; top:6px; bottom:6px;
+  width:3px; border-radius:0 3px 3px 0;
+  background:var(--amber-bright);
+}
+
+/* course groups: name links to the homepage section, arrow opens the assignment list */
+.course-group summary{
+  display:flex; align-items:center;
+  list-style:none;
+  cursor:pointer;
+  border-radius:6px;
+}
+.course-group summary::-webkit-details-marker{display:none;}
+.course-group summary a{flex:1; min-width:0;}
+.course-group .chev{
+  flex-shrink:0;
+  width:30px; height:30px;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:6px;
+  color:#7c8288;
+}
+.course-group .chev::before{
+  content:"";
+  width:6px; height:6px;
+  border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor;
+  transform:rotate(-45deg);
+  transition:transform .15s ease;
+}
+.course-group details[open] > summary .chev::before{transform:rotate(45deg);}
+.course-group summary:hover .chev{color:var(--paper); background:rgba(236,228,208,0.05);}
+.rail ul.sub{
+  margin:2px 0 8px 18px;
+  padding-left:10px;
+  border-left:1px solid var(--line);
+}
+.rail ul.sub a{
+  padding:6px 10px;
+  font-size:0.82rem;
+  color:#9a9488;
+}
+.rail ul.sub a[aria-current="page"]{
+  color:var(--amber-bright);
+  background:rgba(214,164,69,0.09);
+}
+
+/* trail at the top of assignment pages */
+.crumbs{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  display:flex; flex-wrap:wrap; gap:4px 8px;
+  margin-bottom:18px;
+}
+.crumbs a{color:var(--teal-bright); text-decoration:none;}
+.crumbs a:hover{text-decoration:underline;}
+.crumbs .sep{color:#5d636a;}
+
+.topbar{display:none;}
+.content section[id]{scroll-margin-top:20px;}
+
+/* phone / narrow */
+@media (max-width:900px){
+  .shell{display:block;}
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    position:sticky; top:0; z-index:20;
+    height:58px; padding:0 16px;
+    background:#0f1316; border-bottom:1px solid var(--line);
+  }
+  .topbar .brand{padding:0;}
+  .topbar .brand .mark{width:32px; height:32px; font-size:0.9rem;}
+  .menu-btn{
+    display:none;
+    align-items:center; gap:8px;
+    background:none; border:1px solid var(--line); border-radius:6px;
+    color:var(--paper); padding:7px 12px;
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase;
+    cursor:pointer;
+  }
+  .menu-btn svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round;}
+  html.js .menu-btn{display:inline-flex;}
+  .rail{position:static; height:auto; border-right:none; border-bottom:1px solid var(--line);}
+  .rail .brand{display:none;}
+  html.js .rail{display:none;}
+  html.menu-open, html.menu-open body{overflow:hidden;}
+  html.js .rail.open{
+    overscroll-behavior:contain;
+    display:flex;
+    position:fixed; top:58px; left:0; right:0; bottom:0; z-index:19;
+    border-bottom:none;
+  }
+  .content section[id]{scroll-margin-top:72px;}
+  .content .wrap{padding-left:16px; padding-right:16px;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .rail li a, .course-group .chev::before{transition:none;}
+}
