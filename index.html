@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Maxwell King — Portfolio</title>
-<meta name="description" content="Portfolio of Maxwell King — BSIS Senior Capstone, Architecting Operating System Security, Digital Forensics, Database Concepts, and Ethical Hacking." />
+<meta name="description" content="Portfolio and resume of Maxwell King — projects, BSIS Senior Capstone, Architecting Operating System Security, Digital Forensics, Database Concepts, and Ethical Hacking." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,680;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -319,11 +319,186 @@
   footer a{color:var(--teal-bright); text-decoration:none;}
   footer a:hover{text-decoration:underline;}
 
+  /* ---------- shell + left rail ---------- */
+  .shell{
+    display:grid;
+    grid-template-columns:248px minmax(0,1fr);
+    position:relative; z-index:2;
+  }
+  .rail{
+    position:sticky; top:0;
+    height:100vh;
+    overflow-y:auto;
+    background:#0f1316;
+    border-right:1px solid var(--line);
+    padding:26px 14px 24px;
+    display:flex; flex-direction:column;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    padding:0 8px 22px;
+    text-decoration:none; color:var(--paper);
+  }
+  .brand .mark{
+    width:38px; height:38px; flex-shrink:0;
+    border-radius:50%;
+    border:2px solid var(--amber);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-size:1rem; color:var(--amber-bright);
+  }
+  .brand b{display:block; font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:13px; letter-spacing:0.12em; text-transform:uppercase;}
+  .brand small{display:block; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:#7c8288; margin-top:3px;}
+  .rail-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase;
+    color:#7c8288;
+    padding:18px 10px 8px;
+  }
+  .rail ul{list-style:none; margin:0; padding:0;}
+  .rail li a{
+    position:relative;
+    display:flex; align-items:center; gap:11px;
+    padding:8px 10px;
+    border-radius:6px;
+    color:#b9b3a3;
+    text-decoration:none;
+    font-size:0.9rem;
+    transition:background .15s ease, color .15s ease;
+  }
+  .rail li a svg{width:16px; height:16px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; opacity:0.85;}
+  .rail li a:hover{background:rgba(236,228,208,0.05); color:var(--paper);}
+  .rail li a[aria-current="true"]{
+    background:rgba(214,164,69,0.09);
+    color:var(--amber-bright);
+  }
+  .rail li a[aria-current="true"]::before{
+    content:""; position:absolute; left:-14px; top:6px; bottom:6px;
+    width:3px; border-radius:0 3px 3px 0;
+    background:var(--amber-bright);
+  }
+  .rail-foot{margin-top:auto; padding:22px 10px 0;}
+  .rail-foot a{
+    display:flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--teal-bright); text-decoration:none;
+  }
+  .rail-foot a:hover{text-decoration:underline;}
+  .rail-foot svg{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+
+  .topbar{display:none;}
+  .content section[id]{scroll-margin-top:20px;}
+
+  /* ---------- section heads ---------- */
+  .sec{padding:52px 0 40px; border-top:1px solid var(--line);}
+  #about .about{border-bottom:none;}
+  .folder.project .tab{padding-right:0;}
+  .sec h2.sec-title{
+    font-family:'Fraunces',serif; font-weight:560;
+    font-size:clamp(1.6rem, 3.4vw, 2.1rem);
+    margin:0 0 22px;
+  }
+  .group-head{padding:60px 0 0; border-top:1px solid var(--line);}
+  .group-head h2{font-family:'Fraunces',serif; font-weight:560; font-size:clamp(1.6rem, 3.4vw, 2.1rem); margin:0 0 6px;}
+  .group-head p{color:#c9c1ab; max-width:58ch; line-height:1.6; margin:0;}
+  .course{padding:26px 0;}
+
+  /* ---------- resume ---------- */
+  .resume{
+    background:var(--paper); color:#26241c;
+    border-radius:3px; border-top:5px solid var(--amber);
+    padding:34px 38px;
+    line-height:1.55;
+    box-shadow:0 18px 40px -18px rgba(0,0,0,0.55);
+  }
+  @media (max-width:640px){ .resume{padding:24px 18px;} }
+  .resume .r-head{text-align:center; margin-bottom:6px;}
+  .resume .r-head h3{font-family:'Fraunces',serif; font-weight:560; font-size:1.6rem; margin:0 0 4px; color:#1a1a1a;}
+  .resume .r-head p{margin:0; font-size:0.88rem; color:#5c5847; overflow-wrap:anywhere;}
+  .resume .r-head a{color:#8a5a1e;}
+  .resume h4{
+    font-family:'IBM Plex Mono',monospace; font-weight:500;
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:#8a5a1e;
+    border-bottom:1px solid #cfc4a3;
+    padding-bottom:5px;
+    margin:26px 0 12px;
+  }
+  .resume .r-item{margin:0 0 14px;}
+  .resume .r-row{display:flex; justify-content:space-between; gap:6px 18px; flex-wrap:wrap; align-items:baseline;}
+  .resume .r-row strong{font-weight:600; color:#1a1a1a;}
+  .resume .r-date{font-style:italic; color:#6b6350; font-size:0.88rem; white-space:nowrap;}
+  .resume .r-sub{font-style:italic; color:#5c5847; font-size:0.9rem;}
+  .resume .r-sub a{color:#8a5a1e;}
+  .resume p, .resume li{font-size:0.92rem;}
+  .resume p{margin:4px 0;}
+  .resume ul{margin:6px 0 0; padding-left:1.2em;}
+  .resume li{margin:3px 0;}
+  .resume .muted{color:#6b6350;}
+  .resume-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    padding:11px 18px; border-radius:2px; text-decoration:none;
+    transition:background .2s ease, color .2s ease;
+  }
+  .btn svg{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+  .btn.primary{background:var(--amber-bright); color:var(--ink);}
+  .btn.primary:hover{background:#e7b85a;}
+  .btn.ghost{border:1px solid var(--line); color:var(--paper);}
+  .btn.ghost:hover{border-color:var(--teal-bright); color:var(--teal-bright);}
+
+  /* ---------- projects ---------- */
+  .projects{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:26px;}
+  .folder.project{--tab-color:var(--teal);}
+  .folder.project.alt{--tab-color:var(--violet);}
+  .folder .stack{font-family:'IBM Plex Mono',monospace; font-size:0.76rem; color:#6b6350; line-height:1.6; margin:0 0 20px;}
+  .folder .links{display:flex; gap:10px; flex-wrap:wrap;}
+  .folder .links .open-btn.alt{background:transparent; color:var(--ink); border:1px solid #b8ac8c;}
+  .folder .links .open-btn.alt:hover{background:var(--tab-color); border-color:var(--tab-color);}
+
+  /* ---------- contact ---------- */
+  .contact p{color:#c9c1ab; max-width:56ch; line-height:1.6; margin:0 0 22px;}
+  .contact-links{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:56px;}
+
+  /* ---------- phone / narrow ---------- */
+  @media (max-width:900px){
+    .shell{display:block;}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      position:sticky; top:0; z-index:20;
+      height:58px; padding:0 16px;
+      background:#0f1316; border-bottom:1px solid var(--line);
+    }
+    .topbar .brand{padding:0;}
+    .topbar .brand .mark{width:32px; height:32px; font-size:0.9rem;}
+    .menu-btn{
+      display:none;
+      align-items:center; gap:8px;
+      background:none; border:1px solid var(--line); border-radius:6px;
+      color:var(--paper); padding:7px 12px;
+      font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase;
+      cursor:pointer;
+    }
+    .menu-btn svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round;}
+    html.js .menu-btn{display:inline-flex;}
+    .rail{position:static; height:auto; border-right:none; border-bottom:1px solid var(--line);}
+    .rail .brand{display:none;}
+    html.js .rail{display:none;}
+    html.js .rail.open{
+      display:flex;
+      position:fixed; top:58px; left:0; right:0; bottom:0; z-index:19;
+      border-bottom:none;
+    }
+    .content section[id]{scroll-margin-top:72px;}
+    .wrap{padding:0 16px;}
+  }
+
   @media (prefers-reduced-motion: reduce){
-    .folder, .open-btn, ul.exhibits a{transition:none;}
+    .folder, .open-btn, ul.exhibits a, .rail li a, .btn{transition:none;}
     html{scroll-behavior:auto;}
   }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <svg class="noise" width="100%" height="100%">
@@ -331,21 +506,60 @@
   <rect width="100%" height="100%" filter="url(#n)"/>
 </svg>
 
+<header class="topbar">
+  <a class="brand" href="#about"><span class="mark">MK</span><span><b>Maxwell King</b><small>Portfolio</small></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="rail">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu
+  </button>
+</header>
+
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Page sections">
+  <a class="brand" href="#about"><span class="mark">MK</span><span><b>Maxwell King</b><small>USF · InfoSec</small></span></a>
+
+  <div class="rail-label">Portfolio</div>
+  <ul>
+    <li><a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>About</a></li>
+    <li><a href="#resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>Resume</a></li>
+    <li><a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>Projects</a></li>
+  </ul>
+
+  <div class="rail-label">Coursework</div>
+  <ul>
+    <li><a href="#capstone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Senior Capstone</a></li>
+    <li><a href="#os-security"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>OS Security</a></li>
+    <li><a href="#forensics"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Digital Forensics</a></li>
+    <li><a href="#database"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Database Concepts</a></li>
+    <li><a href="#ethical-hacking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12 19h7"/></svg>Ethical Hacking</a></li>
+  </ul>
+
+  <div class="rail-label">Get in touch</div>
+  <ul>
+    <li><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a></li>
+  </ul>
+
+  <div class="rail-foot">
+    <a href="assets/MaxwellKing_Resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Resume PDF</a>
+  </div>
+</nav>
+
+<main class="content">
 <div class="wrap">
+  <section id="about">
   <header class="top">
     <div class="byline">Portfolio</div>
     <h1 class="hero">My portfolio.</h1>
     <p class="sub">This is work from my classes while earning my Information Science degree at USF. Click into any folder to look through the labs, papers, and working documents.</p>
   </header>
 
-  <section class="about" id="about">
+  <div class="about">
     <div class="portrait">
       <img src="assets/profile.jpg" alt="Maxwell King" onerror="this.remove()" />
       <span class="initials" aria-hidden="true">MK</span>
     </div>
     <div class="about-body">
       <div class="section-kicker">About Me</div>
-      <p>My name is Maxwell King, and I'm finishing a Bachelor of Science in Information Science at the University of South Florida with a concentration in Information Security, graduating in December 2026. Before USF I earned an Associate of Arts in Cybersecurity from Hillsborough Community College, and I hold the CompTIA Network+ and Security+ certifications.</p>
+      <p>My name is Maxwell King, and I'm finishing a Bachelor of Science in Information Science at the University of South Florida with a concentration in Information Security, graduating in December 2026. Before USF I earned an Associate of Arts in Cybersecurity from Hillsborough Community College, and I hold the CompTIA Network+ certification and am close to finishing Security+.</p>
       <p>Outside of class I build things, like a raid-log dashboard with real users and an LLM orchestration harness that taught me more by not working. After graduation I want to work where security overlaps with AI.</p>
       <p class="about-links"><a href="https://www.linkedin.com/in/maxwell-king-a87a44230/">LinkedIn ↗</a> · <a href="https://github.com/Catcam-fun">GitHub ↗</a></p>
 
@@ -354,13 +568,13 @@
         <div class="bio-text">
           <p>When I was eleven, my parents set our home internet to shut off between nine at night and five in the morning. I eventually found that plugging an Ethernet cable directly into the extension router still got me online after everyone had gone to bed. That worked for a while, but then I wanted to understand how the restriction was being enforced, which is how I ended up in the router’s admin settings changing things I had no business changing. Nothing about this was advanced. I was eleven years old with an old consumer router, and my parents weren’t configuration experts either. But what interested me was that the setup worked as long as I used the connection the way they expected. Once I did something different, it couldn’t recognize or respond to what I was doing. I would consider that my introduction to cybersecurity, even though at the time I was mostly concerned with getting back on the computer.</p>
           <p>I was born in Tucson, Arizona, though I have lived in Tampa almost my entire life. I grew up around Hebrew and Spanish and can still read a fair amount of each, but I wouldn’t call myself fluent. I am finishing a Bachelor of Science in Information Science at the University of South Florida with a concentration in Information Security, graduating in December 2026. Before USF, I earned an Associate of Arts in Cybersecurity from Hillsborough Community College in 2024. Choosing security was rather easy for me because I enjoy having something to figure out, and there isn’t really a point where the field stops giving you new problems. Technology changes, people find different ways to use it, and the policies and tools already in place don’t necessarily account for that. I wanted to work in a field where continuing to learn is part of the work itself.</p>
-          <p>My coursework has covered operating system security, ethical hacking, digital forensics, networking, databases, Java programming, information policy and ethics, and more. Most of this involved hands-on work rather than only learning the terminology. For example, I built virtual lab environments in VirtualBox, ran Kali Linux against Metasploitable targets, imaged drives and recovered files during forensic investigations, and configured Windows Server with Active Directory Domain Services. The tools I work with regularly include Nmap, Metasploit, Wireshark, Autopsy, and Paraben E3. I have programmed in Java and Python, written a limited amount of SQL, and completed both the CompTIA Network+ and Security+ certifications. All of this is documented in my public coursework portfolio below. I find that having to explain what I did is useful for my own understanding, because completing something and being able to explain how it worked aren’t always the same.</p>
+          <p>My coursework has covered operating system security, ethical hacking, digital forensics, networking, databases, Java programming, information policy and ethics, and more. Most of this involved hands-on work rather than only learning the terminology. For example, I built virtual lab environments in VirtualBox, ran Kali Linux against Metasploitable targets, imaged drives and recovered files during forensic investigations, and configured Windows Server with Active Directory Domain Services. The tools I work with regularly include Nmap, Metasploit, Wireshark, Autopsy, and Paraben E3. I have programmed in Java and Python, written a limited amount of SQL, earned the CompTIA Network+ certification, and am close to finishing Security+. All of this is documented in my public coursework portfolio below. I find that having to explain what I did is useful for my own understanding, because completing something and being able to explain how it worked aren’t always the same.</p>
           <p>What I care about more is what I’ve built outside of class. FloorPov.gg is a web dashboard I built with React, Flask, Supabase, and Cloudflare Workers that pulls raid data from the Warcraft Logs API. The problem I wanted to address was that raid leaders often have to go through logs one line at a time to understand what happened during an attempt. My dashboard normalizes that data and aggregates death statistics so they can look at it more easily. It has real users who have sent me feedback, which means I have to consider whether what I built makes sense to someone who wasn’t involved in building it. That has made me think about reliability and usability differently than I did with class projects.</p>
           <p>Another project was an orchestration harness for large language models, similar to OpenClaw or Hermes. This one did not work the way I intended. Large models can be expensive and struggle to keep track of context during long tasks, so I tried using an Obsidian vault as shared memory and splitting the work between models. Cheaper models would handle simple tasks, while larger models would be used for the work that needed them.</p>
           <p>The routing worked, however, the part where I wanted the system to correct itself was where I ran into problems. I had the agents evaluate their own output and feed that evaluation into the next attempt. What this meant in practice was that I was relying on the models to tell themselves whether they were doing a good job, without giving them a reliable source to check against. The results got worse because the feedback could reinforce a mistake just as easily as correct it. Having another response that agreed with the first one didn’t actually verify anything. For the meantime I consider this a “failure” but I also don’t consider building it a waste, because it helped me understand something I hadn’t properly addressed in the design. And I will revisit this project in the future.</p>
           <p>My only formal work experience is in retail. I spent about a year at Lowe’s Home Improvement as a home decor associate, stocking merchandise, handling returns, and helping customers find what they needed. This clearly wasn’t a technical job, but I still value the experience of working within a team and helping people who were frustrated or unsure of what to ask for. Being familiar with something doesn’t automatically mean I can explain it to someone else, and retail gave me practice doing that with people who had different levels of understanding.</p>
           <p>After graduation, I want to work where security overlaps with AI. The U.S. Bureau of Labor Statistics reports that information security analysts earned a median annual wage of $129,180 in May 2025, with employment projected to grow 21 percent from 2025 to 2035 (U.S. Bureau of Labor Statistics, 2026). However, I’m more interested in the specific skills employers need than the growth number by itself. The 2025 ISC2 Cybersecurity Workforce Study found that 95 percent of respondents reported at least one skills gap on their team, with AI security among the most needed areas (ISC2, 2025). To me, that means I need to be specific about what I’m learning and have work that demonstrates it, rather than assume that being interested in cybersecurity is enough.</p>
-          <p>In the near future, I plan to study and take CompTIA’s SecAI+, which launched this year and covers securing AI systems, using AI in security operations, and the governance around both. I believe this is the most direct next step from the Network+ and Security+ certifications I’ve already completed, especially given what I’ve been working on independently. I’m not planning on graduate school right away. I would prefer to get into the field and continue learning while working, although I’m not ruling out another degree later.</p>
+          <p>In the near future, I plan to study and take CompTIA’s SecAI+, which launched this year and covers securing AI systems, using AI in security operations, and the governance around both. I believe this is the most direct next step after Network+ and Security+, especially given what I’ve been working on independently. I’m not planning on graduate school right away. I would prefer to get into the field and continue learning while working, although I’m not ruling out another degree later.</p>
           <p>Security changes too fast for anyone to be finished learning, which is most of the reason I picked it. I expect to keep building things, keep writing down what happened when I did, and keep being wrong about some of it.</p>
           <h4>References</h4>
           <p class="ref">ISC2. (2025, December 4). <em>2025 ISC2 cybersecurity workforce study</em>. <a href="https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study">https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study</a></p>
@@ -368,9 +582,110 @@
         </div>
       </details>
     </div>
+  </div>
   </section>
 
-  <section class="files">
+  <section id="resume" class="sec">
+    <div class="section-kicker">Resume</div>
+    <h2 class="sec-title">Resume</h2>
+    <div class="resume">
+      <div class="r-head">
+        <h3>Maxwell King</h3>
+        <p>Tampa, FL &nbsp;·&nbsp; <a href="mailto:jacobmaxking@proton.me">jacobmaxking@proton.me</a> &nbsp;·&nbsp; <a href="https://github.com/Catcam-fun">github.com/Catcam-fun</a></p>
+      </div>
+
+      <h4>Education</h4>
+      <div class="r-item">
+        <div class="r-row"><strong>Bachelor of Science, Information Science, Conc. in Information Security</strong><span class="r-date">Expected December 2026</span></div>
+        <div class="r-sub">University of South Florida, Tampa, FL &nbsp;|&nbsp; GPA: 3.97</div>
+        <p>Relevant coursework: Architecting Operating System Security, Ethical Hacking, Digital Forensics, Networks &amp; Communication, Database Concepts, Object-Oriented Programming (Java), Information Policy &amp; Ethics</p>
+      </div>
+      <div class="r-item">
+        <div class="r-row"><strong>Associate of Arts, Cybersecurity</strong><span class="r-date">August 2024</span></div>
+        <div class="r-sub">Hillsborough Community College, Tampa, FL &nbsp;|&nbsp; GPA: 3.88</div>
+      </div>
+
+      <h4>Certifications</h4>
+      <p>CompTIA Network+ <span class="muted">(2231a961735c4d15a03b0a8f07d57cad)</span></p>
+      <p>CompTIA Security+ <span class="muted">(in progress)</span></p>
+
+      <h4>Technical Skills</h4>
+      <ul>
+        <li><strong>Security Concepts:</strong> access control, firewalls, IDS/IPS, security policy, cyber law &amp; ethics</li>
+        <li><strong>Penetration Testing:</strong> Kali Linux, Nmap, Metasploit, Wireshark, DVWA / SQL injection, password auditing (LCP, Ophcrack), VirusTotal</li>
+        <li><strong>Digital Forensics Tools:</strong> Paraben E3, Autopsy, PhotoRec, steganography detection (StegExpose, OpenStego)</li>
+        <li><strong>Systems &amp; Virtualization:</strong> Windows, Windows Server (Active Directory Domain Services), Linux, VirtualBox</li>
+        <li><strong>Networking:</strong> TCP/IP, DNS, DHCP, OSI model, routing &amp; switching, subnetting, VLANs</li>
+        <li><strong>Programming &amp; Databases:</strong> Java, Python, SQL, Microsoft Access, ER diagramming (Visio)</li>
+        <li><strong>Cloud &amp; Dev Tools:</strong> PaaS deployment (Render, Cloudflare Workers), Git/GitHub, REST APIs, Claude Code, LangGraph</li>
+      </ul>
+
+      <h4>Technical Projects</h4>
+      <div class="r-item">
+        <div class="r-row"><strong>FloorPov.gg — WoW Raid Analytics Dashboard</strong><span class="r-date">Jul 2025 – Present</span></div>
+        <div class="r-sub"><a href="https://floorpov.gg">floorpov.gg</a> &nbsp;|&nbsp; <a href="https://github.com/Catcam-fun/warcraftlogs-tracker">github.com/Catcam-fun/warcraftlogs-tracker</a></div>
+        <ul>
+          <li>A web dashboard that pulls raid death data from the Warcraft Logs API and organizes it so raid leaders can spot wipe patterns at a glance instead of digging through logs manually.</li>
+          <li>Stack: React, Flask REST API, Supabase (PostgreSQL), AWS (hosting), Cloudflare Workers, Resend</li>
+        </ul>
+      </div>
+      <div class="r-item">
+        <div class="r-row"><strong>LLM Orchestration Harness</strong><span class="r-date">Mar 2026 – Present</span></div>
+        <div class="r-sub"><a href="https://github.com/Catcam-fun/LLM-orchestrator">github.com/Catcam-fun/LLM-orchestrator</a></div>
+        <ul>
+          <li>A system that routes coding tasks across multiple LLM CLIs (Claude Code, Codex, Gemini), matching task complexity to the cheapest capable model. Built as a hands-on exploration of multi-agent orchestration and self-improving AI systems.</li>
+          <li>Stack: LangGraph, Anthropic Agent Skills SDK, Python</li>
+        </ul>
+      </div>
+
+      <h4>Work Experience</h4>
+      <div class="r-item">
+        <div class="r-row"><strong>Home Decor Retail Associate</strong><span class="r-date">Mar 2022 – Jan 2023</span></div>
+        <div class="r-sub">Lowe's Home Improvement, Tampa, FL</div>
+        <ul>
+          <li>Stocked shelves, answered phones, and kept the department organized during shifts.</li>
+          <li>Helped customers find products for home decor and improvement projects, handled returns, and coordinated with other departments when needed.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="resume-actions">
+      <a class="btn primary" href="assets/MaxwellKing_Resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</a>
+      <a class="btn ghost" href="assets/MaxwellKing_Resume.pdf" target="_blank" rel="noopener">Open in new tab ↗</a>
+    </div>
+  </section>
+
+  <section id="projects" class="sec">
+    <div class="section-kicker">Outside of class</div>
+    <h2 class="sec-title">Projects</h2>
+    <div class="projects">
+      <article class="folder project">
+        <div class="tab"><span>Jul 2025 – Present</span><span class="n">PROJECT 01</span></div>
+        <h2>FloorPov.gg</h2>
+        <p class="desc">A web dashboard that pulls raid death data from the Warcraft Logs API and organizes it so raid leaders can spot wipe patterns at a glance instead of digging through logs manually. It has real users who send feedback.</p>
+        <p class="stack">React · Flask REST API · Supabase (PostgreSQL) · AWS (hosting) · Cloudflare Workers · Resend</p>
+        <div class="links">
+          <a class="open-btn" href="https://floorpov.gg">Visit site →</a>
+          <a class="open-btn alt" href="https://github.com/Catcam-fun/warcraftlogs-tracker">GitHub ↗</a>
+        </div>
+      </article>
+      <article class="folder project alt">
+        <div class="tab"><span>Mar 2026 – Present</span><span class="n">PROJECT 02</span></div>
+        <h2>LLM Orchestration Harness</h2>
+        <p class="desc">A system that routes coding tasks across multiple LLM CLIs (Claude Code, Codex, Gemini), matching task complexity to the cheapest capable model. Built as a hands-on exploration of multi-agent orchestration and self-improving AI systems.</p>
+        <p class="stack">LangGraph · Anthropic Agent Skills SDK · Python</p>
+        <div class="links">
+          <a class="open-btn" href="https://github.com/Catcam-fun/LLM-orchestrator">GitHub ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="group-head">
+    <div class="section-kicker">Coursework</div>
+    <h2>Coursework</h2>
+    <p>Work from my classes at USF. Click into any folder to look through the labs, papers, and working documents.</p>
+  </div>
+  <section id="capstone" class="course">
     <article class="folder capstone">
       <div class="stamp">SENIOR<br/>CAP<br/>STONE</div>
       <div class="tab"><span>LIS 4934</span><span class="n">FILE NO. 01</span></div>
@@ -385,7 +700,9 @@
       </ul>
       <a class="open-btn" href="senior-capstone/case-study-plan.html">Open File →</a>
     </article>
+  </section>
 
+  <section id="os-security" class="course">
     <article class="folder systems">
       <div class="stamp">SEC<br/>+<br/>OPS</div>
       <div class="tab"><span>CIS 3367</span><span class="n">FILE NO. 02</span></div>
@@ -398,7 +715,9 @@
       </ul>
       <a class="open-btn" href="architecting-os-security/vm-class-work_living-vm-document.html">Open File →</a>
     </article>
+  </section>
 
+  <section id="forensics" class="course">
     <article class="folder forensics">
       <div class="stamp">EXHIBIT<br/>ON<br/>FILE</div>
       <div class="tab"><span>CJE 3213</span><span class="n">FILE NO. 03</span></div>
@@ -414,7 +733,9 @@
       </ul>
       <a class="open-btn" href="digital-forensics/labs_lab-1-applying-the-daubert-standard-to-forensic-evidence.html">Open File →</a>
     </article>
+  </section>
 
+  <section id="database" class="course">
     <article class="folder database">
       <div class="stamp">DB<br/>DESIGN</div>
       <div class="tab"><span>COP 2937</span><span class="n">FILE NO. 04</span></div>
@@ -428,7 +749,9 @@
       </ul>
       <a class="open-btn" href="database-concepts/wmcrm.html">Open File →</a>
     </article>
+  </section>
 
+  <section id="ethical-hacking" class="course">
     <article class="folder hacking">
       <div class="stamp">ROOT<br/>ACCESS</div>
       <div class="tab"><span>ETHICAL HACKING</span><span class="n">FILE NO. 05</span></div>
@@ -451,10 +774,64 @@
     </article>
   </section>
 
+  <section id="contact" class="sec contact">
+    <div class="section-kicker">Get in touch</div>
+    <h2 class="sec-title">Contact</h2>
+    <p>Email is the best way to reach me. I'm graduating in December 2026 and looking for roles where security overlaps with AI.</p>
+    <div class="contact-links">
+      <a class="btn primary" href="mailto:jacobmaxking@proton.me">Email · jacobmaxking@proton.me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/maxwell-king-a87a44230/">LinkedIn ↗</a>
+      <a class="btn ghost" href="https://github.com/Catcam-fun">GitHub ↗</a>
+      <a class="btn ghost" href="assets/MaxwellKing_Resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Resume PDF</a>
+    </div>
+  </section>
+
   <footer>
-    <span>Updated September 2026</span>
+    <span>Updated November 2026</span>
     <a href="https://github.com/Catcam-fun">View source on GitHub ↗</a>
   </footer>
 </div>
+</main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.rail li a[href^="#"]'));
+  var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var rail = document.getElementById('rail');
+  var btn = document.querySelector('.menu-btn');
+
+  function setCurrent(i) {
+    links.forEach(function (a, j) {
+      if (j === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  function update() {
+    var doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) { setCurrent(sections.length - 1); return; }
+    var line = window.innerHeight * 0.35, idx = 0;
+    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) idx = i; });
+    setCurrent(idx);
+  }
+  var queued = false;
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; update(); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  document.addEventListener('toggle', onScroll, true);
+  update();
+
+  function setOpen(open) {
+    rail.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function () { setOpen(!rail.classList.contains('open')); });
+  rail.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
 </body>
 </html>
