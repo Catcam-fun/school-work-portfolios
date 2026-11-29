@@ -34,7 +34,7 @@
 **Interfaces:**
 - Markers: `<!-- site-nav-head:start/end -->` (before `</head>`: stylesheet link + `html.js` script), `<!-- site-nav:start/end -->` (after `<body>`/noise svg: `header.topbar`, `<div class="shell">`, `nav.rail#rail`), `<!-- site-nav:crumbs:start/end -->` (subpages, first thing in `header.top`), `<!-- site-nav:script:start/end -->` (before `</body>`).
 - `python3 tools/build_nav.py` → rewrites all marker regions; first run on a page without markers inserts them (`--init` not needed; detects).
-- Rail: top items About/Resume/Projects/Contact; course items `li.course-group > details[open?] > summary > a + span.chev`, `ul.sub > li > a`. Current course link `aria-current="true"`, current page `aria-current="page"`. Homepage hrefs `#id`; subpage hrefs `../index.html#id`, `../<course>/<page>.html`.
+- Rail: top items About/Resume/Projects/Contact; course items `li.course-group > a + details[open?] > summary[aria-label="Show <course> assignments"] + ul.sub > li > a`. Current course link `aria-current="location"`, current page `aria-current="page"`. Homepage hrefs `#id`; subpage hrefs `../index.html#id`, `../<course>/<page>.html`.
 
 - [ ] **Step 1:** Write `$SCRATCH/verify_nav.js` covering Review Focus 1–5 plus: on `ethical-hacking/lab05.html` only Ethical Hacking `details` is open, its Lab 5 link has `aria-current="page"`, crumbs read `Portfolio / Ethical Hacking` (full course name from the homepage folder heading), no `a.back`, no `.byline`; on index all course `details` closed.
 - [ ] **Step 2:** Run → fails (no menu on subpages).
